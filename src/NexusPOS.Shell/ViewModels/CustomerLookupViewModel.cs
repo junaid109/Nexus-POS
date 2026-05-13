@@ -1,7 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using NexusPOS.Shell.Interfaces;
-using NexusPOS.Shell.ViewModels;
 using NexusPOS.Application.Interfaces;
 using System.Threading.Tasks;
 
@@ -14,10 +13,10 @@ namespace NexusPOS.Shell.ViewModels
         private readonly CustomerOverviewViewModel _overviewViewModel; // Hack for passing data, better to use a shared state service or messaging
 
         [ObservableProperty]
-        private string customerIdentifier;
+        private string customerIdentifier = string.Empty;
 
         [ObservableProperty]
-        private string errorMessage;
+        private string errorMessage = string.Empty;
 
         public CustomerLookupViewModel(INavigationService navigationService, IClubcardService clubcardService, CustomerOverviewViewModel overviewViewModel)
         {

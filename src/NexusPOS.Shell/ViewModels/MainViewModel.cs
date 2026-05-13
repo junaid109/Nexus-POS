@@ -32,8 +32,16 @@ namespace NexusPOS.Shell.ViewModels
              {
                  // Global barcode handling (e.g. if on Hello screen, maybe start transaction?)
                  Debug.WriteLine($"Global Scanner Hook: {barcode}");
-                 
-                 // If we were on Hello screen, we could auto-navigate to Scan screen here.
+
+                 if (CurrentViewModel is not ScanViewModel)
+                 {
+                     _navigationService.NavigateTo<ScanViewModel>();
+                 }
+
+                 if (CurrentViewModel is ScanViewModel scanViewModel)
+                 {
+                     scanViewModel.AddItem(barcode);
+                 }
              });
         }
     }

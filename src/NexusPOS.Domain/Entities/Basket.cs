@@ -1,0 +1,48 @@
+using System.Collections.ObjectModel;
+
+namespace NexusPOS.Domain.Entities;
+
+public sealed class Basket
+{
+    private readonly List<BasketItem> _items = [];
+
+    public IReadOnlyCollection<BasketItem> Items => new ReadOnlyCollection<BasketItem>(_items);
+
+    public decimal Total => _items.Sum(item => item.LineTotal);
+
+    public decimal ExpectedWeightGrams => _items.Sum(item => item.LineExpectedWeightGrams ?? 0m);
+
+    public void AddItem(Product product, int quantity = 1)
+    {
+        if (quantity <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be greater than zero.");
+        }
+
+        var existingIndex = _items.FindIndex(item => item.Sku == product.Sku);
+        if (existingIndex >= 0)
+        {
+            _items[existingIndex] = _items[existingIndex].AddQuantity(quantity);
+            return;
+        }
+
+        _items.Add(new BasketItem(product.Sku, product.Name, product.UnitPrice, quantity, product.ExpectedWeightGrams));
+    }
+
+    public bool RemoveItem(string sku)
+    {
+        var existing = _items.FirstOrDefault(item => item.Sku == sku);
+        if (existing is null)
+        {
+            return false;
+        }
+
+        _items.Remove(existing);
+        return true;
+    }
+
+    public void VoidBasket()
+    {
+        _items.Clear();
+    }
+}

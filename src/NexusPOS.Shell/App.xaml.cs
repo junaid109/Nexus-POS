@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
 using NexusPOS.Application.Interfaces;
+using NexusPOS.Application.Services;
 using NexusPOS.Infrastructure.Services;
 using NexusPOS.Shell.Interfaces;
 using NexusPOS.Shell.Services;
@@ -28,6 +29,10 @@ namespace NexusPOS.Shell
             // Services
             services.AddSingleton<IScannerService, MockScannerService>();
             services.AddSingleton<IClubcardService, MockClubcardService>();
+            services.AddSingleton<IProductCatalogService, MockProductCatalogService>();
+            services.AddSingleton<IPricingService, PricingService>();
+            services.AddSingleton<IScaleService, MockScaleService>();
+            services.AddSingleton<IWeightValidationService, WeightValidationService>();
             
             // Navigation Setup
             services.AddSingleton<INavigationService>(provider => 

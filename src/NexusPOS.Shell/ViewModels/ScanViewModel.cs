@@ -1,18 +1,19 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using NexusPOS.Application.Interfaces;
+using NexusPOS.Domain.Entities;
 using NexusPOS.Shell.Interfaces;
-using NexusPOS.Shell.Models;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace NexusPOS.Shell.ViewModels
 {
     public partial class ScanViewModel : ObservableObject
     {
+        private readonly Basket _basket = new();
         private readonly INavigationService _navigationService;
-        private readonly IScannerService _scannerService;
+        private readonly IPricingService _pricingService;
+        private readonly IScaleService _scaleService;
+        private readonly IWeightValidationService _weightValidationService;
 
         [ObservableProperty]
         private ObservableCollection<BasketItem> basketItems = new();
@@ -20,15 +21,19 @@ namespace NexusPOS.Shell.ViewModels
         [ObservableProperty]
         private decimal basketTotal;
 
-        public ScanViewModel(INavigationService navigationService, IScannerService scannerService)
+        [ObservableProperty]
+        private string weightStatusMessage = "Ready to scan.";
+
+        public ScanViewModel(
+            INavigationService navigationService,
+            IPricingService pricingService,
+            IScaleService scaleService,
+            IWeightValidationService weightValidationService)
         {
             _navigationService = navigationService;
-            _scannerService = scannerService;
-            
-            // Subscribe to global scanner if this view is active
-            // NOTE: meaningful scanner logic needs to be managed carefully 
-            // so we don't scan while on other screens.
-            // For now, we assume this VM is transient or we handle subscription in OnActivated.
+            _pricingService = pricingService;
+            _scaleService = scaleService;
+            _weightValidationService = weightValidationService;
         }
 
         [RelayCommand]
@@ -41,25 +46,30 @@ namespace NexusPOS.Shell.ViewModels
         [RelayCommand]
         public void VoidItem(BasketItem item)
         {
-            if (BasketItems.Contains(item))
+            if (_basket.RemoveItem(item.Sku))
             {
-                BasketItems.Remove(item);
-                RecalculateTotal();
+                RefreshBasket();
             }
         }
 
-        // Simulates adding an item (to be called by scanner logic later)
         public void AddItem(string sku)
         {
-            // Mock lookup
-            var item = new BasketItem(sku, $"Product {sku}", 1.99m);
-            BasketItems.Add(item);
-            RecalculateTotal();
+            var product = _pricingService.PriceSku(sku);
+            _basket.AddItem(product);
+            RefreshBasket();
         }
 
-        private void RecalculateTotal()
+        private void RefreshBasket()
         {
-            BasketTotal = BasketItems.Sum(i => i.Price * i.Quantity);
+            BasketItems = new ObservableCollection<BasketItem>(_basket.Items);
+            BasketTotal = _pricingService.CalculateBasketTotal(_basket);
+
+            var actualWeightGrams = _scaleService.ReadWeightGrams(_basket);
+            var validation = _weightValidationService.Validate(_basket, actualWeightGrams);
+
+            WeightStatusMessage = validation.IsValid
+                ? "Bagging area verified."
+                : $"Unexpected weight: {validation.DifferenceGrams:N0}g difference.";
         }
     }
 }

@@ -1,7 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using NexusPOS.Shell.Interfaces;
-using NexusPOS.Shell.ViewModels;
 
 namespace NexusPOS.Shell.ViewModels
 {
@@ -10,13 +9,13 @@ namespace NexusPOS.Shell.ViewModels
         private readonly INavigationService _navigationService;
 
         [ObservableProperty]
-        private string staffId;
+        private string staffId = string.Empty;
 
         [ObservableProperty]
-        private string pinCode;
+        private string pinCode = string.Empty;
 
         [ObservableProperty]
-        private string errorMessage;
+        private string errorMessage = string.Empty;
 
         public StaffAccessViewModel(INavigationService navigationService)
         {
