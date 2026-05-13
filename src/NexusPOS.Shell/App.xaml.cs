@@ -53,6 +53,7 @@ namespace NexusPOS.Shell
             services.AddTransient<StaffDashboardViewModel>();
             services.AddTransient<CustomerOverviewViewModel>();
             services.AddTransient<ScanViewModel>();
+            services.AddTransient<PaymentSelectionViewModel>();
 
             // Views
             services.AddTransient<MainWindow>();

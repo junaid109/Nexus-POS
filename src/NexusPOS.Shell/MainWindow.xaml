@@ -31,7 +31,9 @@
         <DataTemplate DataType="{x:Type vm:ScanViewModel}">
             <views:ScanView/>
         </DataTemplate>
-        <!-- Future DataTemplates for ScanViewModel, etc. -->
+        <DataTemplate DataType="{x:Type vm:PaymentSelectionViewModel}">
+            <views:PaymentSelectionView/>
+        </DataTemplate>
     </Window.Resources>
 
     <Grid Margin="40">

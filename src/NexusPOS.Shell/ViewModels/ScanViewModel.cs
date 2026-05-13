@@ -39,8 +39,7 @@ namespace NexusPOS.Shell.ViewModels
         [RelayCommand]
         public void Pay()
         {
-            // TODO: Navigate to Payment (Phase 3)
-            System.Diagnostics.Debug.WriteLine("Navigate to Payment");
+            _navigationService.NavigateTo<PaymentSelectionViewModel>();
         }
 
         [RelayCommand]

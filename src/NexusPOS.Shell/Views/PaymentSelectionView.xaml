@@ -1,0 +1,59 @@
+<UserControl x:Class="NexusPOS.Shell.Views.PaymentSelectionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="768" d:DesignWidth="1024"
+             Background="{StaticResource BackgroundGrayBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" Padding="20">
+            <DockPanel>
+                <TextBlock Text="Payment"
+                           DockPanel.Dock="Left"
+                           FontSize="36"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource TescoBlueBrush}"/>
+                <TextBlock Text="{Binding StatusMessage}"
+                           DockPanel.Dock="Right"
+                           FontSize="22"
+                           FontWeight="SemiBold"
+                           Foreground="#333333"
+                           VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+
+        <UniformGrid Grid.Row="1" Columns="3" Margin="40">
+            <Button Content="Card"
+                    Command="{Binding SelectCardCommand}"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    FontSize="34"
+                    Margin="12"/>
+            <Button Content="Cash"
+                    Command="{Binding SelectCashCommand}"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    FontSize="34"
+                    Margin="12"/>
+            <Button Content="Coupon"
+                    Command="{Binding SelectCouponCommand}"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    FontSize="34"
+                    Margin="12"/>
+        </UniformGrid>
+
+        <Button Grid.Row="2"
+                Content="Back to basket"
+                Command="{Binding BackToBasketCommand}"
+                Style="{StaticResource SecondaryButtonStyle}"
+                HorizontalAlignment="Left"
+                Height="72"
+                Margin="40"
+                FontSize="24"/>
+    </Grid>
+</UserControl>
