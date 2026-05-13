@@ -1,28 +1,24 @@
 using NexusPOS.Application.Interfaces;
 using System;
-using System.Timers;
 
 namespace NexusPOS.Infrastructure.Services
 {
     public class MockScannerService : IScannerService
     {
-        private readonly System.Timers.Timer _timer;
-        private readonly Random _random;
-
         public event EventHandler<string>? BarcodeScanned;
 
-        public MockScannerService()
+        public void Start()
         {
-            _random = new Random();
-            _timer = new System.Timers.Timer(5000); // 5 seconds
-            _timer.Elapsed += (s, e) =>
-            {
-                var barcode = "5000123" + _random.Next(1000, 9999);
-                BarcodeScanned?.Invoke(this, barcode);
-            };
+            // Hardware scanner listeners start here in production.
         }
 
-        public void Start() => _timer.Start();
-        public void Stop() => _timer.Stop();
+        public void Stop()
+        {
+        }
+
+        public void SimulateScan(string barcode)
+        {
+            BarcodeScanned?.Invoke(this, barcode);
+        }
     }
 }

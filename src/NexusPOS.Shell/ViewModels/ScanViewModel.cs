@@ -9,11 +9,21 @@ namespace NexusPOS.Shell.ViewModels
 {
     public partial class ScanViewModel : ObservableObject
     {
+        private static readonly string[] DemoSkus =
+        [
+            "50001231001",
+            "50001232002",
+            "50001233003",
+            "50001234004",
+            "50001235005"
+        ];
+
         private readonly Basket _basket = new();
         private readonly INavigationService _navigationService;
         private readonly IPricingService _pricingService;
         private readonly IScaleService _scaleService;
         private readonly IWeightValidationService _weightValidationService;
+        private int _nextDemoSkuIndex;
 
         [ObservableProperty]
         private ObservableCollection<BasketItem> basketItems = new();
@@ -23,6 +33,9 @@ namespace NexusPOS.Shell.ViewModels
 
         [ObservableProperty]
         private string weightStatusMessage = "Ready to scan.";
+
+        [ObservableProperty]
+        private string lastScannedMessage = "No items scanned yet.";
 
         public ScanViewModel(
             INavigationService navigationService,
@@ -43,6 +56,15 @@ namespace NexusPOS.Shell.ViewModels
         }
 
         [RelayCommand]
+        public void AddDemoItem()
+        {
+            var sku = DemoSkus[_nextDemoSkuIndex];
+            _nextDemoSkuIndex = (_nextDemoSkuIndex + 1) % DemoSkus.Length;
+
+            AddItem(sku);
+        }
+
+        [RelayCommand]
         public void VoidItem(BasketItem item)
         {
             if (_basket.RemoveItem(item.Sku))
@@ -55,6 +77,7 @@ namespace NexusPOS.Shell.ViewModels
         {
             var product = _pricingService.PriceSku(sku);
             _basket.AddItem(product);
+            LastScannedMessage = $"{product.Name} added";
             RefreshBasket();
         }
 
@@ -69,6 +92,12 @@ namespace NexusPOS.Shell.ViewModels
             WeightStatusMessage = validation.IsValid
                 ? "Bagging area verified."
                 : $"Unexpected weight: {validation.DifferenceGrams:N0}g difference.";
+
+            if (BasketItems.Count == 0)
+            {
+                LastScannedMessage = "No items scanned yet.";
+                WeightStatusMessage = "Ready to scan.";
+            }
         }
     }
 }

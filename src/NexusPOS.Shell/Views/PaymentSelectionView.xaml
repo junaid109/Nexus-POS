@@ -8,52 +8,73 @@
              Background="{StaticResource BackgroundGrayBrush}">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="92"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="104"/>
         </Grid.RowDefinitions>
 
-        <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" Padding="20">
-            <DockPanel>
-                <TextBlock Text="Payment"
-                           DockPanel.Dock="Left"
-                           FontSize="36"
-                           FontWeight="Bold"
-                           Foreground="{StaticResource TescoBlueBrush}"/>
-                <TextBlock Text="{Binding StatusMessage}"
-                           DockPanel.Dock="Right"
-                           FontSize="22"
-                           FontWeight="SemiBold"
-                           Foreground="#333333"
-                           VerticalAlignment="Center"/>
-            </DockPanel>
+        <Border Background="White" BorderBrush="#D8E2EF" BorderThickness="0,0,0,1" Padding="28,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="TESCO" Foreground="{StaticResource TescoRedBrush}" FontWeight="Black" FontSize="36" FontFamily="Arial Black" Margin="0,0,22,0"/>
+                <TextBlock Grid.Column="1" Text="Choose payment" Foreground="{StaticResource TescoBlueBrush}" FontSize="30" FontWeight="Bold" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="2" Text="{Binding StatusMessage}" Foreground="#2F3D4C" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+            </Grid>
         </Border>
 
-        <UniformGrid Grid.Row="1" Columns="3" Margin="40">
-            <Button Content="Card"
-                    Command="{Binding SelectCardCommand}"
-                    Style="{StaticResource PrimaryButtonStyle}"
-                    FontSize="34"
-                    Margin="12"/>
-            <Button Content="Cash"
-                    Command="{Binding SelectCashCommand}"
-                    Style="{StaticResource SecondaryButtonStyle}"
-                    FontSize="34"
-                    Margin="12"/>
-            <Button Content="Coupon"
-                    Command="{Binding SelectCouponCommand}"
-                    Style="{StaticResource SecondaryButtonStyle}"
-                    FontSize="34"
-                    Margin="12"/>
-        </UniformGrid>
+        <Grid Grid.Row="1" Margin="36">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-        <Button Grid.Row="2"
-                Content="Back to basket"
-                Command="{Binding BackToBasketCommand}"
-                Style="{StaticResource SecondaryButtonStyle}"
-                HorizontalAlignment="Left"
-                Height="72"
-                Margin="40"
-                FontSize="24"/>
+            <Button Command="{Binding SelectCardCommand}" Background="#00539F" Foreground="White" BorderThickness="0" FocusVisualStyle="{x:Null}" Margin="0,0,16,0">
+                <StackPanel>
+                    <TextBlock Text="Card" FontSize="42" FontWeight="Black" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Use chip, contactless, phone or watch" FontSize="21" TextWrapping="Wrap" TextAlignment="Center" Margin="0,22,0,0"/>
+                    <TextBlock Text="Most customers choose this" FontSize="17" TextAlignment="Center" Margin="0,34,0,0"/>
+                </StackPanel>
+            </Button>
+
+            <Button Grid.Column="1" Command="{Binding SelectCashCommand}" Background="White" Foreground="{StaticResource TescoBlueBrush}" BorderBrush="#C7DCF3" BorderThickness="2" FocusVisualStyle="{x:Null}" Margin="8,0">
+                <StackPanel>
+                    <TextBlock Text="Cash" FontSize="42" FontWeight="Black" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Insert notes and coins when prompted" FontSize="21" TextWrapping="Wrap" TextAlignment="Center" Margin="0,22,0,0"/>
+                    <TextBlock Text="Change is dispensed below" FontSize="17" TextAlignment="Center" Foreground="#52616F" Margin="0,34,0,0"/>
+                </StackPanel>
+            </Button>
+
+            <Button Grid.Column="2" Command="{Binding SelectCouponCommand}" Background="White" Foreground="{StaticResource TescoBlueBrush}" BorderBrush="#C7DCF3" BorderThickness="2" FocusVisualStyle="{x:Null}" Margin="16,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Coupon" FontSize="42" FontWeight="Black" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Scan coupon or colleague voucher" FontSize="21" TextWrapping="Wrap" TextAlignment="Center" Margin="0,22,0,0"/>
+                    <TextBlock Text="Approval may be required" FontSize="17" TextAlignment="Center" Foreground="#52616F" Margin="0,34,0,0"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <Border Grid.Row="2" Background="White" BorderBrush="#D8E2EF" BorderThickness="0,1,0,0" Padding="28,16">
+            <DockPanel>
+                <Button Content="Back to basket"
+                        DockPanel.Dock="Left"
+                        Command="{Binding BackToBasketCommand}"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Height="68"
+                        FontSize="22"
+                        Padding="28,10"/>
+                <TextBlock Text="Follow the instructions on the payment terminal."
+                           DockPanel.Dock="Right"
+                           Foreground="#2F3D4C"
+                           FontSize="24"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Right"/>
+            </DockPanel>
+        </Border>
     </Grid>
 </UserControl>
