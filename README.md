@@ -1,68 +1,82 @@
-# NexusPOS (Enterprise Retail Core)
+# NexusPOS
 
-**NexusPOS** is a next-generation, Tesco-scale Point of Sale (POS) system designed for high resilience, offline-first capability, and premium user experience. Built with modern .NET technologies, it bridges the gap between physical retail hardware and enterprise microservices.
+NexusPOS is a .NET 10 point-of-sale prototype for a Tesco-scale self-service checkout. It is built as a thick WPF client with clean application, domain, and infrastructure layers, plus .NET Aspire orchestration for local development.
 
-![NexusPOS Logo Placeholder](https://via.placeholder.com/150)
+The current experience focuses on the core customer flow: welcome, scan basket, bagging-area validation, promotion-aware totals, and payment selection.
 
-## 🚀 Key Features
+## UI Preview
 
-*   **Thick Client Architecture**: Ensures continuous operation even during internet outages using local state (SQLite/LiteDB).
-*   **Hardware Abstraction**: Decoupled interfaces for Scanners, Scales, and Printers using `IScanner` and `IScale` abstractions, enabling easy testing and hardware swapping.
-*   **Touch-First Design**: Custom WPF/Avalonia UI styled specifically for touchscreen terminals with large hit targets and high-contrast accessibility.
-*   **Scan-as-you-shop**: High-fidelity replication of modern self-checkout workflows, including "Hello" screens, weighing logic, and promotions.
-*   **Enterprise Integration**: Backend ASP.NET Core microservices handling Price Lookups, Clubcard Membership, and Payment Gateways.
-*   **Cloud Native Orchestration**: Uses **.NET Aspire** for seamless local development orchestration and cloud deployment.
+### Welcome
 
-## 🛠️ Tech Stack
+![NexusPOS welcome screen](docs/screenshots/nexuspos-welcome.png)
 
-*   **Frontend**: WPF (.NET 10) / Avalonia
-*   **MVVM Framework**: CommunityToolkit.Mvvm
-*   **Orchestration**: .NET Aspire
-*   **Backend**: ASP.NET Core
-*   **Database**: SQLite (Local), SQL Server/PostgreSQL (Cloud)
-*   **Testing**: xUnit, Moq (Hardware Simulation)
+### Scan Basket
 
-## 📦 Getting Started
+![NexusPOS scan basket screen](docs/screenshots/nexuspos-scan.png)
 
-### Prerequisites
-*   .NET 10 SDK
-*   Visual Studio 2022 (v17.13+) or VS Code
-*   Docker Desktop (for Aspire orchestration)
+### Payment Selection
 
-### Installation
+![NexusPOS payment selection screen](docs/screenshots/nexuspos-payment.png)
 
-1.  Clone the repository:
-    ```bash
-    git clone https://github.com/junaid109/Nexus-POS.git
-    cd Nexus-POS
-    ```
+## Features
 
-2.  Run the application with .NET Aspire:
-    ```bash
-    dotnet run --project NexusPOS.AppHost
-    ```
+- WPF self-checkout shell with touch-friendly screens and Tesco-inspired visual styling.
+- MVVM navigation powered by `CommunityToolkit.Mvvm`.
+- Domain basket model with products, basket lines, quantities, totals, and expected weights.
+- Application pricing service with catalog lookup and a first multi-buy promotion rule.
+- Bagging-area weight validation through scale and validation abstractions.
+- Mock infrastructure services for scanner, product catalog, Clubcard, and scale integration.
+- Lightweight executable test harness for pricing and weight validation behavior.
+- .NET Aspire AppHost for local orchestration.
 
-## 🏗️ Architecture
+## Solution Layout
 
-The solution follows a Clean Architecture approach:
+```text
+NexusPOS.AppHost              Aspire orchestration entry point
+NexusPOS.ServiceDefaults      Shared telemetry, resilience, and service defaults
+src/NexusPOS.Shell            WPF presentation layer
+src/NexusPOS.Application      Use cases and service contracts
+src/NexusPOS.Domain           Basket and product domain model
+src/NexusPOS.Infrastructure   Mock hardware and external service adapters
+tests/NexusPOS.Tests          Lightweight executable test harness
+```
 
-*   **NexusPOS.Shell**: The WPF Presentation layer (UI/ViewLogic).
-*   **NexusPOS.Application**: Core business, interfaces, and use cases.
-*   **NexusPOS.Domain**: Enterprise entities (Product, Basket, promotion).
-*   **NexusPOS.Infrastructure**: External concerns (Hardware drivers, API clients, Database access).
-*   **NexusPOS.ServiceDefaults**: Shared resilience, health checks, and OpenTelemetry configuration.
+## Requirements
 
-## 🤝 Contributing
+- .NET 10 SDK
+- Windows for the WPF Shell
+- Visual Studio 2022 or VS Code
+- Docker Desktop if running the Aspire AppHost with future services
 
-1.  Fork the project.
-2.  Create your feature branch (`git checkout -b feature/AmazingFeature`).
-3.  Commit your changes (`git commit -m 'Add some AmazingFeature'`).
-4.  Push to the branch (`git push origin feature/AmazingFeature`).
-5.  Open a Pull Request.
+## Run
 
-## 📄 License
+Run the WPF checkout shell directly:
 
-Distributed under the MIT License. See `LICENSE` for more information.
+```bash
+dotnet run --project src/NexusPOS.Shell/NexusPOS.Shell.csproj
+```
 
----
-*Built with ❤️ for the future of retail.*
+Or run through Aspire:
+
+```bash
+dotnet run --project NexusPOS.AppHost/NexusPOS.AppHost.csproj
+```
+
+## Test
+
+```bash
+dotnet run --project tests/NexusPOS.Tests/NexusPOS.Tests.csproj
+dotnet build NexusPOS.slnx
+```
+
+## Current Roadmap
+
+- Add VAT/tax rules to the pricing service.
+- Move promotions and product fixtures into configurable pricing data.
+- Add a realistic card-terminal polling flow.
+- Persist completed transactions to local storage for offline operation.
+- Add staff approval flows for restricted items, coupons, and bagging-area exceptions.
+
+## Notes
+
+This is an educational retail POS prototype and is not affiliated with Tesco PLC. Tesco branding cues are used only to model a familiar UK supermarket checkout experience.
