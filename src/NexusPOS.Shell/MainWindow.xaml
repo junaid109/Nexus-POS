@@ -1,43 +1,45 @@
 ﻿<Window x:Class="NexusPOS.Shell.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:NexusPOS.Shell"
         xmlns:views="clr-namespace:NexusPOS.Shell.Views"
         xmlns:vm="clr-namespace:NexusPOS.Shell.ViewModels"
-        mc:Ignorable="d"
-        Title="NexusPOS" Height="768" Width="1024"
-        WindowState="Maximized" WindowStyle="None" ResizeMode="NoResize"
-        Background="{StaticResource BackgroundGrayBrush}">
-    
-    <!-- DataTemplates for ViewModels -->
+        Title="Nexus Market · Self-checkout"
+        Height="810" Width="1440"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PageBrush}"
+        FontFamily="{StaticResource UiFont}"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Ideal">
+
     <Window.Resources>
-        <DataTemplate DataType="{x:Type vm:HelloViewModel}">
-            <views:HelloView/>
-        </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:StaffAccessViewModel}">
-            <views:StaffAccessView/>
-        </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:CustomerLookupViewModel}">
-            <views:CustomerLookupView/>
-        </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:StaffDashboardViewModel}">
-            <views:StaffDashboardView/>
-        </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:CustomerOverviewViewModel}">
-            <views:CustomerOverviewView/>
+        <DataTemplate DataType="{x:Type vm:WelcomeViewModel}">
+            <views:WelcomeView/>
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:ScanViewModel}">
             <views:ScanView/>
         </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:PaymentSelectionViewModel}">
-            <views:PaymentSelectionView/>
+        <DataTemplate DataType="{x:Type vm:LoyaltyViewModel}">
+            <views:LoyaltyView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PaymentViewModel}">
+            <views:PaymentView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CompleteViewModel}">
+            <views:CompleteView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:StaffLoginViewModel}">
+            <views:StaffLoginView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:StaffMenuViewModel}">
+            <views:StaffMenuView/>
         </DataTemplate>
     </Window.Resources>
 
-    <Grid Margin="40">
-        <!-- Content Presenter displays the CurrentViewModel using the defined DataTemplates -->
-        <ContentControl Content="{Binding CurrentViewModel}" />
-    </Grid>
+    <!--
+        Screens are designed on a fixed 1920x1080 kiosk canvas and scaled to fit,
+        so they look the same on a 15" till, a 27" monitor or a laptop.
+    -->
+    <Viewbox Stretch="Uniform">
+        <ContentControl x:Name="Screen" Width="1920" Height="1080" Content="{Binding CurrentViewModel}" Focusable="False"/>
+    </Viewbox>
 </Window>

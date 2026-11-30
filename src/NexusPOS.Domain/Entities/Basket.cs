@@ -8,12 +8,16 @@ public sealed class Basket
 
     public IReadOnlyCollection<BasketItem> Items => new ReadOnlyCollection<BasketItem>(_items);
 
+    public int ItemCount => _items.Sum(item => item.Quantity);
+
     public decimal Total => _items.Sum(item => item.LineTotal);
 
     public decimal ExpectedWeightGrams => _items.Sum(item => item.LineExpectedWeightGrams ?? 0m);
 
     public void AddItem(Product product, int quantity = 1)
     {
+        ArgumentNullException.ThrowIfNull(product);
+
         if (quantity <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be greater than zero.");
@@ -26,7 +30,13 @@ public sealed class Basket
             return;
         }
 
-        _items.Add(new BasketItem(product.Sku, product.Name, product.UnitPrice, quantity, product.ExpectedWeightGrams));
+        _items.Add(new BasketItem(
+            product.Sku,
+            product.Name,
+            product.UnitPrice,
+            quantity,
+            product.ExpectedWeightGrams,
+            product.MemberPrice));
     }
 
     public bool RemoveItem(string sku)

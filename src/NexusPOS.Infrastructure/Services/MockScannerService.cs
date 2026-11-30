@@ -7,12 +7,12 @@ namespace NexusPOS.Infrastructure.Services
     {
         public event EventHandler<string>? BarcodeScanned;
 
-        public void Start()
+        public void StartListening()
         {
             // Hardware scanner listeners start here in production.
         }
 
-        public void Stop()
+        public void StopListening()
         {
         }
 

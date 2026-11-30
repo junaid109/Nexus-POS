@@ -1,0 +1,195 @@
+<UserControl x:Class="NexusPOS.Shell.Views.PaymentView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:NexusPOS.Shell.Controls"
+             Background="{StaticResource PageBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="120"/>
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource HeaderBar}">
+            <StackPanel Orientation="Horizontal">
+                <controls:BrandMark/>
+                <Border Width="2" Height="44" Background="{StaticResource DividerBrush}" Margin="28,0"/>
+                <TextBlock Text="Payment" Style="{StaticResource TitleText}" FontSize="30" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="40,32">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="560"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Order summary -->
+            <Border Style="{StaticResource Card}" Padding="44">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock Text="Amount to pay" Style="{StaticResource BodyText}" FontSize="24"/>
+                        <TextBlock Text="{Binding TotalText}" FontFamily="{StaticResource UiFont}" FontSize="104" FontWeight="Black" Foreground="{StaticResource InkBrush}" Margin="-4,0,0,0"/>
+                        <TextBlock Text="{Binding ItemCountText}" Style="{StaticResource CaptionText}" FontSize="22"/>
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Bottom">
+                        <Border Background="{StaticResource MemberYellowBrush}" CornerRadius="14" Padding="22,16"
+                                Visibility="{Binding MemberText, Converter={StaticResource NullToCollapsed}}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE734;" Style="{StaticResource IconText}" FontSize="22" Foreground="{StaticResource MemberInkBrush}" Margin="0,0,12,0"/>
+                                <TextBlock Text="{Binding MemberText}" FontFamily="{StaticResource UiFont}" FontSize="20" FontWeight="Bold" Foreground="{StaticResource MemberInkBrush}"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,40,0,0">
+                        <Border BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,1,0,0" Padding="0,20,0,0">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding SubtotalText}" Style="{StaticResource HeadingText}" FontWeight="Normal"/>
+                                <TextBlock Text="Subtotal" Style="{StaticResource BodyText}"/>
+                            </DockPanel>
+                        </Border>
+                        <DockPanel Margin="0,14,0,0" Visibility="{Binding HasSavings, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding SavingsText}" Style="{StaticResource HeadingText}" FontWeight="Bold" Foreground="{StaticResource MemberInkBrush}"/>
+                            <Border Style="{StaticResource MemberTag}">
+                                <TextBlock Text="Savings" FontFamily="{StaticResource UiFont}" FontSize="18" FontWeight="Bold" Foreground="{StaticResource MemberInkBrush}"/>
+                            </Border>
+                        </DockPanel>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Grid Grid.Column="1" Margin="32,0,0,0">
+                <!-- Choose a method -->
+                <Grid Visibility="{Binding IsChoosing, Converter={StaticResource BoolToVisibility}}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="How would you like to pay?" Style="{StaticResource TitleText}" FontSize="44" Margin="4,0,0,28"/>
+                    <UniformGrid Grid.Row="1" Columns="2">
+                        <Button Style="{StaticResource KioskButtonBase}" Background="{StaticResource BrandBlueBrush}" Foreground="White"
+                                Command="{Binding PayByCardCommand}" Margin="0,0,14,0" Tag="24"
+                                HorizontalContentAlignment="Left" VerticalContentAlignment="Stretch" Padding="48">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Border Width="110" Height="110" CornerRadius="55" Background="White" Opacity="0.15" HorizontalAlignment="Left"/>
+                                <TextBlock Text="&#xE8C7;" Style="{StaticResource IconText}" FontSize="52" HorizontalAlignment="Left" Margin="29,0,0,0"/>
+                                <StackPanel Grid.Row="2">
+                                    <TextBlock Text="Card" FontSize="56" FontWeight="Black"/>
+                                    <TextBlock Text="Contactless, chip &amp; PIN, phone or watch" FontSize="24" FontWeight="Normal" Opacity="0.85" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Button>
+                        <Button Style="{StaticResource KioskButtonBase}" Background="{StaticResource SurfaceBrush}" Foreground="{StaticResource InkBrush}"
+                                BorderBrush="{StaticResource DividerBrush}" BorderThickness="2"
+                                Command="{Binding PayByCashCommand}" Margin="14,0,0,0" Tag="24"
+                                HorizontalContentAlignment="Left" VerticalContentAlignment="Stretch" Padding="48">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Border Width="110" Height="110" CornerRadius="55" Background="{StaticResource GoGreenSoftBrush}" HorizontalAlignment="Left">
+                                    <TextBlock Text="£" FontSize="56" FontWeight="Black" Foreground="{StaticResource GoGreenBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Grid.Row="2">
+                                    <TextBlock Text="Cash" FontSize="56" FontWeight="Black"/>
+                                    <TextBlock Text="Notes and coins. Change is given below." FontSize="24" FontWeight="Normal" Foreground="{StaticResource InkSoftBrush}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Button>
+                    </UniformGrid>
+                </Grid>
+
+                <!-- Card in progress -->
+                <Border Style="{StaticResource Card}" Visibility="{Binding IsCardInProgress, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="760">
+                        <Grid Width="220" Height="220" HorizontalAlignment="Center">
+                            <Ellipse Fill="{StaticResource BrandTintBrush}"/>
+                            <Ellipse Margin="30" Fill="{StaticResource BrandTintStrongBrush}"/>
+                            <TextBlock Text="&#xE8C7;" Style="{StaticResource IconText}" FontSize="80" Foreground="{StaticResource BrandBlueBrush}"/>
+                        </Grid>
+                        <TextBlock Text="Follow the instructions on the card reader" Style="{StaticResource TitleText}" FontSize="44"
+                                   TextAlignment="Center" TextWrapping="Wrap" Margin="0,40,0,0"/>
+                        <TextBlock Style="{StaticResource BodyText}" FontSize="26" TextAlignment="Center" Margin="0,16,0,0">
+                            <Run Text="Tap or insert your card to pay"/>
+                            <Run Text="{Binding TotalText, Mode=OneWay}" FontWeight="Bold" Foreground="{StaticResource InkBrush}"/>
+                        </TextBlock>
+                        <ProgressBar Style="{StaticResource KioskProgress}" Width="420" Margin="0,44,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card declined -->
+                <Border Style="{StaticResource Card}" Visibility="{Binding IsCardDeclined, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="760">
+                        <TextBlock Text="Payment not completed" Style="{StaticResource TitleText}" FontSize="44" TextAlignment="Center"/>
+                        <TextBlock Text="{Binding DeclineReason}" Style="{StaticResource BodyText}" FontSize="26" TextAlignment="Center" Margin="0,16,0,0"/>
+                        <Button Style="{StaticResource PrimaryButton}" Content="Try again" Command="{Binding ChooseAgainCommand}" HorizontalAlignment="Center" Margin="0,40,0,0" Width="320"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Cash -->
+                <Border Style="{StaticResource Card}" Padding="56" Visibility="{Binding IsCash, Converter={StaticResource BoolToVisibility}}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Insert notes and coins" Style="{StaticResource TitleText}" FontSize="44"/>
+                        <UniformGrid Grid.Row="1" Columns="2" Margin="0,32,0,0">
+                            <Border Background="{StaticResource PageBrush}" CornerRadius="16" Padding="28,20" Margin="0,0,12,0">
+                                <StackPanel>
+                                    <TextBlock Text="Inserted" Style="{StaticResource BodyText}"/>
+                                    <TextBlock Text="{Binding CashInsertedText}" FontFamily="{StaticResource UiFont}" FontSize="56" FontWeight="Black" Foreground="{StaticResource InkBrush}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{StaticResource BrandTintBrush}" CornerRadius="16" Padding="28,20" Margin="12,0,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Still to pay" Style="{StaticResource BodyText}"/>
+                                    <TextBlock Text="{Binding CashRemainingText}" FontFamily="{StaticResource UiFont}" FontSize="56" FontWeight="Black" Foreground="{StaticResource BrandBlueBrush}"/>
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <StackPanel Grid.Row="2" VerticalAlignment="Center">
+                            <TextBlock Text="DEMO · tap to insert" FontFamily="{StaticResource UiFont}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource InkFaintBrush}" Margin="4,0,0,14"/>
+                            <UniformGrid Columns="6">
+                                <Button Style="{StaticResource KeypadButton}" Content="£1" FontSize="28" Command="{Binding InsertCashCommand}" CommandParameter="1"/>
+                                <Button Style="{StaticResource KeypadButton}" Content="£2" FontSize="28" Command="{Binding InsertCashCommand}" CommandParameter="2"/>
+                                <Button Style="{StaticResource KeypadButton}" Content="£5" FontSize="28" Command="{Binding InsertCashCommand}" CommandParameter="5"/>
+                                <Button Style="{StaticResource KeypadButton}" Content="£10" FontSize="28" Command="{Binding InsertCashCommand}" CommandParameter="10"/>
+                                <Button Style="{StaticResource KeypadButton}" Content="£20" FontSize="28" Command="{Binding InsertCashCommand}" CommandParameter="20"/>
+                                <Button Style="{StaticResource KeypadButton}" Content="£50" FontSize="28" Command="{Binding InsertCashCommand}" CommandParameter="50"/>
+                            </UniformGrid>
+                        </StackPanel>
+
+                        <Button Grid.Row="3" Style="{StaticResource SecondaryButton}" Content="Pay another way" Command="{Binding ChooseAgainCommand}" HorizontalAlignment="Left"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,1,0,0" Padding="40,0">
+            <DockPanel VerticalAlignment="Center">
+                <Button Style="{StaticResource SecondaryButton}" Command="{Binding BackToBasketCommand}" DockPanel.Dock="Left"
+                        IsEnabled="{Binding IsCardInProgress, Converter={StaticResource InverseBool}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE72B;" Style="{StaticResource IconText}" FontSize="22" Margin="0,0,14,0"/>
+                        <TextBlock Text="Back to basket"/>
+                    </StackPanel>
+                </Button>
+                <TextBlock Text="Please keep your items in the bagging area until payment is complete." Style="{StaticResource BodyText}"
+                           HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,4 +1,5 @@
 using NexusPOS.Application.Interfaces;
+using NexusPOS.Application.Models;
 using NexusPOS.Domain.Entities;
 
 namespace NexusPOS.Application.Services;
@@ -8,7 +9,7 @@ public sealed class PricingService : IPricingService
     private readonly IProductCatalogService _productCatalogService;
     private readonly Dictionary<string, MultiBuyPromotion> _multiBuyPromotions = new()
     {
-        ["50001231001"] = new MultiBuyPromotion(2, 2.60m)
+        ["50001231001"] = new MultiBuyPromotion(2, 2.60m),
     };
 
     public PricingService(IProductCatalogService productCatalogService)
@@ -23,20 +24,46 @@ public sealed class PricingService : IPricingService
 
     public decimal CalculateBasketTotal(Basket basket)
     {
-        return basket.Items.Sum(CalculateLineTotal);
+        return CalculateBasket(basket, memberPricing: false).Total;
     }
 
-    private decimal CalculateLineTotal(BasketItem item)
+    public BasketPricing CalculateBasket(Basket basket, bool memberPricing)
     {
-        if (!_multiBuyPromotions.TryGetValue(item.Sku, out var promotion))
+        ArgumentNullException.ThrowIfNull(basket);
+
+        var lines = basket.Items.Select(item => PriceLine(item, memberPricing)).ToList();
+        var subtotal = lines.Sum(line => line.RegularTotal);
+        var total = lines.Sum(line => line.Total);
+
+        return new BasketPricing(lines, subtotal, subtotal - total, total);
+    }
+
+    private PricedLine PriceLine(BasketItem item, bool memberPricing)
+    {
+        var regularTotal = item.LineTotal;
+        var bestTotal = regularTotal;
+        string? label = null;
+
+        if (memberPricing && item.MemberPrice is { } memberPrice && memberPrice < item.UnitPrice)
         {
-            return item.LineTotal;
+            bestTotal = memberPrice * item.Quantity;
+            label = $"Member price £{memberPrice:N2}";
         }
 
-        var promotionGroups = item.Quantity / promotion.Quantity;
-        var remainder = item.Quantity % promotion.Quantity;
+        if (_multiBuyPromotions.TryGetValue(item.Sku, out var promotion) && item.Quantity >= promotion.Quantity)
+        {
+            var groups = item.Quantity / promotion.Quantity;
+            var remainder = item.Quantity % promotion.Quantity;
+            var multiBuyTotal = (groups * promotion.Price) + (remainder * item.UnitPrice);
 
-        return (promotionGroups * promotion.Price) + (remainder * item.UnitPrice);
+            if (multiBuyTotal < bestTotal)
+            {
+                bestTotal = multiBuyTotal;
+                label = $"{promotion.Quantity} for £{promotion.Price:N2}";
+            }
+        }
+
+        return new PricedLine(item, regularTotal, bestTotal, label);
     }
 
     private sealed record MultiBuyPromotion(int Quantity, decimal Price);

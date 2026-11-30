@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using System.Windows;
+using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
 using NexusPOS.Application.Interfaces;
 using NexusPOS.Application.Services;
@@ -6,68 +7,86 @@ using NexusPOS.Infrastructure.Services;
 using NexusPOS.Shell.Interfaces;
 using NexusPOS.Shell.Services;
 using NexusPOS.Shell.ViewModels;
-using System;
-using System.Windows;
 
-namespace NexusPOS.Shell
+namespace NexusPOS.Shell;
+
+public partial class App : System.Windows.Application
 {
-    public partial class App : System.Windows.Application
+    public App()
     {
-        public new static App Current => (App)System.Windows.Application.Current;
-        public IServiceProvider Services { get; }
+        InitializeComponent();
+        Services = ConfigureServices();
+    }
 
-        public App()
+    public static new App Current => (App)System.Windows.Application.Current;
+
+    public ServiceProvider Services { get; }
+
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        ArgumentNullException.ThrowIfNull(e);
+        base.OnStartup(e);
+
+        var mainWindow = Services.GetRequiredService<MainWindow>();
+        mainWindow.DataContext = Services.GetRequiredService<MainViewModel>();
+
+        // --capture <folder>: render every screen to PNG (used for the README) and exit.
+        var captureIndex = Array.IndexOf(e.Args, "--capture");
+        if (captureIndex >= 0)
         {
-            InitializeComponent();
-            Services = ConfigureServices();
+            var folder = captureIndex + 1 < e.Args.Length ? e.Args[captureIndex + 1] : "docs/screenshots";
+            ScreenCapture.Run(mainWindow, Services, folder);
+            Shutdown();
+            return;
         }
 
-        private static IServiceProvider ConfigureServices()
-        {
-            var services = new ServiceCollection();
+        // --kiosk: start full screen with no window chrome, as on a real till.
+        mainWindow.SetKioskMode(e.Args.Contains("--kiosk"));
+        mainWindow.Show();
+    }
 
-            // Services
-            services.AddSingleton<IScannerService, MockScannerService>();
-            services.AddSingleton<IClubcardService, MockClubcardService>();
-            services.AddSingleton<IProductCatalogService, MockProductCatalogService>();
-            services.AddSingleton<IPricingService, PricingService>();
-            services.AddSingleton<IScaleService, MockScaleService>();
-            services.AddSingleton<IWeightValidationService, WeightValidationService>();
-            
-            // Navigation Setup
-            services.AddSingleton<INavigationService>(provider => 
-                new NavigationService(
-                    viewModelFactory: type => (ObservableObject)provider.GetRequiredService(type),
-                    setCurrentViewModel: viewModel => 
-                    {
-                        var mainViewModel = provider.GetRequiredService<MainViewModel>();
-                        mainViewModel.CurrentViewModel = viewModel;
-                    }
-                ));
+    protected override void OnExit(ExitEventArgs e)
+    {
+        Services.Dispose();
+        base.OnExit(e);
+    }
 
-            // ViewModels
-            services.AddSingleton<MainViewModel>(); // Main Shell must be Singleton
-            services.AddTransient<HelloViewModel>();
-            services.AddTransient<StaffAccessViewModel>();
-            services.AddTransient<CustomerLookupViewModel>();
-            services.AddTransient<StaffDashboardViewModel>();
-            services.AddTransient<CustomerOverviewViewModel>();
-            services.AddTransient<ScanViewModel>();
-            services.AddTransient<PaymentSelectionViewModel>();
+    private static ServiceProvider ConfigureServices()
+    {
+        var services = new ServiceCollection();
 
-            // Views
-            services.AddTransient<MainWindow>();
+        // Hardware and back-office adapters (simulated for development).
+        services.AddSingleton<IScannerService, MockScannerService>();
+        services.AddSingleton<MockScaleService>();
+        services.AddSingleton<IScaleService>(sp => sp.GetRequiredService<MockScaleService>());
+        services.AddSingleton<IScaleSimulator>(sp => sp.GetRequiredService<MockScaleService>());
+        services.AddSingleton<IPaymentTerminal, MockPaymentTerminal>();
+        services.AddSingleton<ILoyaltyService, MockLoyaltyService>();
+        services.AddSingleton<IProductCatalogService, MockProductCatalogService>();
 
-            return services.BuildServiceProvider();
-        }
+        // Application services.
+        services.AddSingleton<IPricingService, PricingService>();
+        services.AddSingleton<IWeightValidationService, WeightValidationService>();
+        services.AddSingleton<CheckoutSession>();
 
-        protected override void OnStartup(StartupEventArgs e)
-        {
-            base.OnStartup(e);
+        // Navigation: resolve the target view model from DI and show it in the main window.
+        services.AddSingleton<INavigationService>(provider =>
+            new NavigationService(
+                viewModelFactory: type => (ObservableObject)provider.GetRequiredService(type),
+                setCurrentViewModel: viewModel => provider.GetRequiredService<MainViewModel>().CurrentViewModel = viewModel));
 
-            var mainWindow = Services.GetRequiredService<MainWindow>();
-            mainWindow.DataContext = Services.GetRequiredService<MainViewModel>();
-            mainWindow.Show();
-        }
+        // View models. The scan screen lives for the whole session; the others start fresh each visit.
+        services.AddSingleton<MainViewModel>();
+        services.AddSingleton<ScanViewModel>();
+        services.AddTransient<WelcomeViewModel>();
+        services.AddTransient<LoyaltyViewModel>();
+        services.AddTransient<PaymentViewModel>();
+        services.AddTransient<CompleteViewModel>();
+        services.AddTransient<StaffLoginViewModel>();
+        services.AddTransient<StaffMenuViewModel>();
+
+        services.AddTransient<MainWindow>();
+
+        return services.BuildServiceProvider();
     }
 }

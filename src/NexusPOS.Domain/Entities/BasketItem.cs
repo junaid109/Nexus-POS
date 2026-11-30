@@ -5,7 +5,8 @@ public sealed record BasketItem(
     string Name,
     decimal UnitPrice,
     int Quantity = 1,
-    decimal? ExpectedWeightGrams = null)
+    decimal? ExpectedWeightGrams = null,
+    decimal? MemberPrice = null)
 {
     public decimal LineTotal => UnitPrice * Quantity;
 

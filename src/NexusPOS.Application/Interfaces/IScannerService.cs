@@ -5,7 +5,7 @@ namespace NexusPOS.Application.Interfaces
     public interface IScannerService
     {
         event EventHandler<string> BarcodeScanned;
-        void Start();
-        void Stop();
+        void StartListening();
+        void StopListening();
     }
 }

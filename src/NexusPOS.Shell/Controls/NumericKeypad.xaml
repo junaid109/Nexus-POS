@@ -1,0 +1,22 @@
+<UserControl x:Class="NexusPOS.Shell.Controls.NumericKeypad"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Binds to PressKeyCommand on the parent view model. Keys: 0-9, "back", "clear". -->
+    <UniformGrid Columns="3" Rows="4">
+        <Button Style="{StaticResource KeypadButton}" Content="1" Command="{Binding PressKeyCommand}" CommandParameter="1"/>
+        <Button Style="{StaticResource KeypadButton}" Content="2" Command="{Binding PressKeyCommand}" CommandParameter="2"/>
+        <Button Style="{StaticResource KeypadButton}" Content="3" Command="{Binding PressKeyCommand}" CommandParameter="3"/>
+        <Button Style="{StaticResource KeypadButton}" Content="4" Command="{Binding PressKeyCommand}" CommandParameter="4"/>
+        <Button Style="{StaticResource KeypadButton}" Content="5" Command="{Binding PressKeyCommand}" CommandParameter="5"/>
+        <Button Style="{StaticResource KeypadButton}" Content="6" Command="{Binding PressKeyCommand}" CommandParameter="6"/>
+        <Button Style="{StaticResource KeypadButton}" Content="7" Command="{Binding PressKeyCommand}" CommandParameter="7"/>
+        <Button Style="{StaticResource KeypadButton}" Content="8" Command="{Binding PressKeyCommand}" CommandParameter="8"/>
+        <Button Style="{StaticResource KeypadButton}" Content="9" Command="{Binding PressKeyCommand}" CommandParameter="9"/>
+        <Button Style="{StaticResource KeypadButton}" Content="Clear" FontSize="22" Foreground="{StaticResource InkSoftBrush}"
+                Command="{Binding PressKeyCommand}" CommandParameter="clear"/>
+        <Button Style="{StaticResource KeypadButton}" Content="0" Command="{Binding PressKeyCommand}" CommandParameter="0"/>
+        <Button Style="{StaticResource KeypadButton}" Command="{Binding PressKeyCommand}" CommandParameter="back">
+            <TextBlock Text="&#xE750;" Style="{StaticResource IconText}" FontSize="30" Foreground="{StaticResource InkSoftBrush}"/>
+        </Button>
+    </UniformGrid>
+</UserControl>

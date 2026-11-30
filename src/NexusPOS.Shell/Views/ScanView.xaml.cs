@@ -1,12 +1,11 @@
 using System.Windows.Controls;
 
-namespace NexusPOS.Shell.Views
+namespace NexusPOS.Shell.Views;
+
+public partial class ScanView : UserControl
 {
-    public partial class ScanView : UserControl
+    public ScanView()
     {
-        public ScanView()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
     }
 }
