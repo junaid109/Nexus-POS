@@ -51,6 +51,28 @@ public sealed class Basket
         return true;
     }
 
+    /// <summary>Takes one off a line, removing the line when it reaches zero.</summary>
+    public bool DecreaseItem(string sku)
+    {
+        var index = _items.FindIndex(item => item.Sku == sku);
+        if (index < 0)
+        {
+            return false;
+        }
+
+        var item = _items[index];
+        if (item.Quantity <= 1)
+        {
+            _items.RemoveAt(index);
+        }
+        else
+        {
+            _items[index] = item with { Quantity = item.Quantity - 1 };
+        }
+
+        return true;
+    }
+
     public void VoidBasket()
     {
         _items.Clear();

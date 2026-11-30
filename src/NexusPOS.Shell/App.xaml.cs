@@ -75,10 +75,9 @@ public partial class App : System.Windows.Application
                 viewModelFactory: type => (ObservableObject)provider.GetRequiredService(type),
                 setCurrentViewModel: viewModel => provider.GetRequiredService<MainViewModel>().CurrentViewModel = viewModel));
 
-        // View models. The scan screen lives for the whole session; the others start fresh each visit.
+        // View models. The home (scan) screen lives for the whole session; the others start fresh each visit.
         services.AddSingleton<MainViewModel>();
-        services.AddSingleton<ScanViewModel>();
-        services.AddTransient<WelcomeViewModel>();
+        services.AddSingleton<HomeViewModel>();
         services.AddTransient<LoyaltyViewModel>();
         services.AddTransient<PaymentViewModel>();
         services.AddTransient<CompleteViewModel>();

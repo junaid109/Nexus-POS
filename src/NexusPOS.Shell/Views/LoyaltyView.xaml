@@ -9,13 +9,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Border Style="{StaticResource HeaderBar}">
-            <StackPanel Orientation="Horizontal">
-                <controls:BrandMark/>
-                <Border Width="2" Height="44" Background="{StaticResource DividerBrush}" Margin="28,0"/>
-                <TextBlock Text="Member card" Style="{StaticResource TitleText}" FontSize="30" VerticalAlignment="Center"/>
-            </StackPanel>
-        </Border>
+        <controls:KioskHeader Title="Loyalty Card" ShowHelp="False"/>
 
         <Grid Grid.Row="1" Margin="80,48">
             <Grid.ColumnDefinitions>
@@ -25,30 +19,30 @@
 
             <StackPanel VerticalAlignment="Center" Margin="0,0,80,0">
                 <!-- Member card illustration -->
-                <Border Width="440" Height="270" CornerRadius="24" HorizontalAlignment="Left" Background="{StaticResource MemberYellowBrush}">
+                <Border Width="440" Height="270" CornerRadius="24" HorizontalAlignment="Left" Background="{StaticResource PrimaryBrush}">
                     <Border.Effect>
                         <DropShadowEffect BlurRadius="40" ShadowDepth="12" Opacity="0.18" Color="#0A2540"/>
                     </Border.Effect>
                     <Grid Margin="32">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
-                            <Border Width="44" Height="44" CornerRadius="11" Background="{StaticResource BrandBlueBrush}">
+                            <Border Width="44" Height="44" CornerRadius="11" Background="{StaticResource GoGreenBrush}">
                                 <TextBlock Text="N" FontFamily="{StaticResource UiFont}" FontSize="28" FontWeight="Black" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-3,0,0"/>
                             </Border>
-                            <TextBlock Text="Nexus Member" FontFamily="{StaticResource UiFont}" FontSize="26" FontWeight="Black" Foreground="{StaticResource MemberInkBrush}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                            <TextBlock Text="Rewards Member" FontFamily="{StaticResource UiFont}" FontSize="26" FontWeight="Black" Foreground="White" VerticalAlignment="Center" Margin="16,0,0,0"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Height="52">
-                            <Rectangle Width="4" Fill="{StaticResource MemberInkBrush}" Margin="2,0"/>
-                            <Rectangle Width="2" Fill="{StaticResource MemberInkBrush}" Margin="2,0"/>
-                            <Rectangle Width="6" Fill="{StaticResource MemberInkBrush}" Margin="2,0"/>
-                            <Rectangle Width="2" Fill="{StaticResource MemberInkBrush}" Margin="2,0"/>
-                            <Rectangle Width="3" Fill="{StaticResource MemberInkBrush}" Margin="2,0"/>
-                            <Rectangle Width="6" Fill="{StaticResource MemberInkBrush}" Margin="2,0"/>
-                            <Rectangle Width="2" Fill="{StaticResource MemberInkBrush}" Margin="2,0"/>
-                            <Rectangle Width="4" Fill="{StaticResource MemberInkBrush}" Margin="2,0"/>
-                            <Rectangle Width="2" Fill="{StaticResource MemberInkBrush}" Margin="2,0"/>
-                            <Rectangle Width="5" Fill="{StaticResource MemberInkBrush}" Margin="2,0"/>
-                            <Rectangle Width="2" Fill="{StaticResource MemberInkBrush}" Margin="2,0"/>
-                            <Rectangle Width="4" Fill="{StaticResource MemberInkBrush}" Margin="2,0"/>
+                            <Rectangle Width="4" Fill="White" Margin="2,0"/>
+                            <Rectangle Width="2" Fill="White" Margin="2,0"/>
+                            <Rectangle Width="6" Fill="White" Margin="2,0"/>
+                            <Rectangle Width="2" Fill="White" Margin="2,0"/>
+                            <Rectangle Width="3" Fill="White" Margin="2,0"/>
+                            <Rectangle Width="6" Fill="White" Margin="2,0"/>
+                            <Rectangle Width="2" Fill="White" Margin="2,0"/>
+                            <Rectangle Width="4" Fill="White" Margin="2,0"/>
+                            <Rectangle Width="2" Fill="White" Margin="2,0"/>
+                            <Rectangle Width="5" Fill="White" Margin="2,0"/>
+                            <Rectangle Width="2" Fill="White" Margin="2,0"/>
+                            <Rectangle Width="4" Fill="White" Margin="2,0"/>
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -62,7 +56,7 @@
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Top">
                         <TextBlock Text="Card number" Style="{StaticResource BodyText}"/>
-                        <Border Height="92" CornerRadius="16" BorderThickness="2" BorderBrush="{StaticResource BrandBlueBrush}" Background="{StaticResource BrandTintBrush}" Margin="0,12,0,0" Padding="24,0">
+                        <Border Height="92" CornerRadius="16" BorderThickness="2" BorderBrush="{StaticResource PrimaryBrush}" Background="{StaticResource SubtleBrush}" Margin="0,12,0,0" Padding="24,0">
                             <Grid>
                                 <TextBlock Text="Type your number" FontFamily="{StaticResource UiFont}" FontSize="30" Foreground="{StaticResource InkFaintBrush}" VerticalAlignment="Center"
                                            Visibility="{Binding HasCardNumber, Converter={StaticResource InverseBoolToVisibility}}"/>

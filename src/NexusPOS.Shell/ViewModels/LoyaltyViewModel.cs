@@ -65,7 +65,7 @@ public sealed partial class LoyaltyViewModel : ObservableObject
             }
 
             _session.AttachMember(member);
-            _navigationService.NavigateTo<ScanViewModel>();
+            _navigationService.NavigateTo<HomeViewModel>();
         }
         finally
         {
@@ -78,13 +78,6 @@ public sealed partial class LoyaltyViewModel : ObservableObject
     [RelayCommand]
     private void Cancel()
     {
-        if (_session.Basket.ItemCount > 0)
-        {
-            _navigationService.NavigateTo<ScanViewModel>();
-        }
-        else
-        {
-            _navigationService.NavigateTo<WelcomeViewModel>();
-        }
+        _navigationService.NavigateTo<HomeViewModel>();
     }
 }

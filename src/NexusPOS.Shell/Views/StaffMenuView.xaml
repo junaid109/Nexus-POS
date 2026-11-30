@@ -8,15 +8,15 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Border Background="{StaticResource BrandNavyBrush}" Padding="40,0">
+        <Border Background="{StaticResource InkBrush}" Padding="40,0">
             <DockPanel VerticalAlignment="Center">
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
-                    <Border Width="56" Height="56" CornerRadius="14" Background="#1C4A7A">
+                    <Border Width="56" Height="56" CornerRadius="14" Background="#2E3338">
                         <TextBlock Text="&#xE77B;" Style="{StaticResource IconText}" FontSize="26" Foreground="White"/>
                     </Border>
                     <TextBlock Text="Colleague menu" FontFamily="{StaticResource UiFont}" FontSize="30" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" Margin="20,0,0,0"/>
                 </StackPanel>
-                <Button Style="{StaticResource GhostButton}" Background="#1C4A7A" Foreground="White" HorizontalAlignment="Right"
+                <Button Style="{StaticResource GhostButton}" Background="#2E3338" Foreground="White" HorizontalAlignment="Right"
                         Command="{Binding ReturnToCustomerCommand}" Content="Sign out"/>
             </DockPanel>
         </Border>
@@ -66,8 +66,8 @@
                 </Button>
                 <Button Style="{StaticResource TileButton}" Margin="7,0" Padding="36" Command="{Binding ReturnToCustomerCommand}">
                     <StackPanel VerticalAlignment="Bottom">
-                        <Border Width="88" Height="88" CornerRadius="44" Background="{StaticResource BrandTintBrush}" HorizontalAlignment="Left">
-                            <TextBlock Text="&#xE72B;" Style="{StaticResource IconText}" FontSize="38" Foreground="{StaticResource BrandBlueBrush}"/>
+                        <Border Width="88" Height="88" CornerRadius="44" Background="{StaticResource SubtleBrush}" HorizontalAlignment="Left">
+                            <TextBlock Text="&#xE72B;" Style="{StaticResource IconText}" FontSize="38" Foreground="{StaticResource PrimaryBrush}"/>
                         </Border>
                         <TextBlock Text="Back to customer" FontSize="30" FontWeight="Bold" TextWrapping="Wrap" Margin="0,28,0,0"/>
                         <TextBlock Text="Return to the scanning screen without changes" Style="{StaticResource BodyText}" FontSize="19" Margin="0,8,0,0"/>

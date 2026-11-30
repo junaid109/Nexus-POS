@@ -6,9 +6,14 @@ public interface IProductCatalogService
 {
     Product GetProductBySku(string sku);
 
-    /// <summary>Items without a barcode (fruit, veg, bakery) that the customer picks on screen.</summary>
-    IReadOnlyList<Product> GetLooseItems();
+    /// <summary>Category names in display order.</summary>
+    IReadOnlyList<string> GetCategories();
 
-    /// <summary>Barcoded items used by the "Simulate scan" demo control.</summary>
+    IReadOnlyList<Product> GetProductsInCategory(string category);
+
+    /// <summary>Case-insensitive name search across the whole catalogue.</summary>
+    IReadOnlyList<Product> Search(string text);
+
+    /// <summary>Barcoded items used by the "Scan an item" demo control.</summary>
     IReadOnlyList<Product> GetBarcodedItems();
 }

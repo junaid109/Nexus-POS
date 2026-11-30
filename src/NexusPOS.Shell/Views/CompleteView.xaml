@@ -9,9 +9,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Border Style="{StaticResource HeaderBar}">
-            <controls:BrandMark HorizontalAlignment="Left"/>
-        </Border>
+        <controls:KioskHeader Title="Self Checkout" ShowHelp="False"/>
 
         <Grid Grid.Row="1" Margin="80,48">
             <Grid.ColumnDefinitions>
@@ -20,7 +18,22 @@
             </Grid.ColumnDefinitions>
 
             <StackPanel VerticalAlignment="Center" Margin="0,0,80,0">
-                <Grid Width="180" Height="180" HorizontalAlignment="Left">
+                <Grid Width="180" Height="180" HorizontalAlignment="Left" RenderTransformOrigin="0.5,0.5">
+                    <Grid.RenderTransform><ScaleTransform ScaleX="0.4" ScaleY="0.4"/></Grid.RenderTransform>
+                    <Grid.Triggers>
+                        <EventTrigger RoutedEvent="Loaded">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.6" BeginTime="0:0:0.1">
+                                        <DoubleAnimation.EasingFunction><ElasticEase EasingMode="EaseOut" Oscillations="1" Springiness="5"/></DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.6" BeginTime="0:0:0.1">
+                                        <DoubleAnimation.EasingFunction><ElasticEase EasingMode="EaseOut" Oscillations="1" Springiness="5"/></DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Grid.Triggers>
                     <Ellipse Fill="{StaticResource GoGreenSoftBrush}"/>
                     <Ellipse Margin="24" Fill="{StaticResource GoGreenBrush}"/>
                     <TextBlock Text="&#xE73E;" Style="{StaticResource IconText}" FontSize="64" Foreground="White"/>
@@ -28,11 +41,11 @@
                 <TextBlock Text="{Binding Greeting}" Style="{StaticResource DisplayText}" FontSize="104" Margin="-4,40,0,0"/>
                 <TextBlock Text="Payment complete. Please take your receipt and your bags." Style="{StaticResource BodyText}" FontSize="32" Margin="0,12,0,0"/>
 
-                <Border Background="{StaticResource MemberYellowBrush}" CornerRadius="16" Padding="26,18" Margin="0,40,0,0" HorizontalAlignment="Left"
+                <Border Background="{StaticResource OfferBrush}" CornerRadius="16" Padding="26,18" Margin="0,40,0,0" HorizontalAlignment="Left"
                         Visibility="{Binding PointsText, Converter={StaticResource NullToCollapsed}}">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="&#xE734;" Style="{StaticResource IconText}" FontSize="26" Foreground="{StaticResource MemberInkBrush}" Margin="0,0,14,0"/>
-                        <TextBlock Text="{Binding PointsText}" FontFamily="{StaticResource UiFont}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource MemberInkBrush}"/>
+                        <TextBlock Text="&#xE734;" Style="{StaticResource IconText}" FontSize="26" Foreground="{StaticResource OfferInkBrush}" Margin="0,0,14,0"/>
+                        <TextBlock Text="{Binding PointsText}" FontFamily="{StaticResource UiFont}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource OfferInkBrush}"/>
                     </StackPanel>
                 </Border>
 
@@ -54,9 +67,9 @@
                     <StackPanel DockPanel.Dock="Bottom">
                         <Rectangle Height="2" Fill="{StaticResource DividerBrush}" Margin="0,0,0,20"/>
                         <DockPanel Margin="0,0,0,10" Visibility="{Binding HasSavings, Converter={StaticResource BoolToVisibility}}">
-                            <TextBlock DockPanel.Dock="Right" Text="{Binding SavingsText}" FontFamily="{StaticResource UiFont}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource MemberInkBrush}"/>
-                            <Border Style="{StaticResource MemberTag}">
-                                <TextBlock Text="You saved" FontFamily="{StaticResource UiFont}" FontSize="17" FontWeight="Bold" Foreground="{StaticResource MemberInkBrush}"/>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding SavingsText}" FontFamily="{StaticResource UiFont}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource OfferInkBrush}"/>
+                            <Border Style="{StaticResource OfferTag}">
+                                <TextBlock Text="You saved" FontFamily="{StaticResource UiFont}" FontSize="17" FontWeight="Bold" Foreground="{StaticResource OfferInkBrush}"/>
                             </Border>
                         </DockPanel>
                         <DockPanel>
@@ -83,7 +96,7 @@
                                             <TextBlock Text="{Binding Name}" FontFamily="{StaticResource UiFont}" FontSize="20" Foreground="{StaticResource InkBrush}" TextTrimming="CharacterEllipsis"/>
                                             <TextBlock Text="{Binding QuantityText}" Style="{StaticResource CaptionText}" FontSize="15"
                                                        Visibility="{Binding QuantityText, Converter={StaticResource NullToCollapsed}}"/>
-                                            <TextBlock Text="{Binding PromotionLabel}" FontFamily="{StaticResource UiFont}" FontSize="15" FontWeight="Bold" Foreground="#8A6D00"
+                                            <TextBlock Text="{Binding PromotionLabel}" FontFamily="{StaticResource UiFont}" FontSize="15" FontWeight="Bold" Foreground="#11663A"
                                                        Visibility="{Binding HasPromotion, Converter={StaticResource BoolToVisibility}}"/>
                                         </StackPanel>
                                     </DockPanel>

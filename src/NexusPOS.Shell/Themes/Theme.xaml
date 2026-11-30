@@ -2,42 +2,44 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!--
-        Nexus Market kiosk theme.
-        A fictional supermarket brand: confident blue, clean white surfaces, yellow member-price tags,
-        green for "go" actions and red reserved for alerts. Designed on a 1920x1080 canvas.
+        NexusPOS kiosk theme: neutral and clear.
+        White surfaces on a soft grey page, near-black ink, one charcoal primary,
+        green for paying and savings, red only for alerts, amber for loyalty.
+        Designed on a 1920x1080 canvas.
     -->
 
     <!-- Palette -->
-    <Color x:Key="BrandBlueColor">#0B5CAD</Color>
-    <Color x:Key="BrandBlueDarkColor">#084A8C</Color>
-    <Color x:Key="BrandNavyColor">#0A2540</Color>
-
-    <SolidColorBrush x:Key="BrandBlueBrush" Color="{StaticResource BrandBlueColor}"/>
-    <SolidColorBrush x:Key="BrandBlueDarkBrush" Color="{StaticResource BrandBlueDarkColor}"/>
-    <SolidColorBrush x:Key="BrandNavyBrush" Color="{StaticResource BrandNavyColor}"/>
-    <SolidColorBrush x:Key="BrandTintBrush" Color="#EAF2FB"/>
-    <SolidColorBrush x:Key="BrandTintStrongBrush" Color="#D3E4F7"/>
-
-    <SolidColorBrush x:Key="MemberYellowBrush" Color="#FFD43B"/>
-    <SolidColorBrush x:Key="MemberYellowSoftBrush" Color="#FFF6CC"/>
-    <SolidColorBrush x:Key="MemberInkBrush" Color="#3D3000"/>
-
-    <SolidColorBrush x:Key="GoGreenBrush" Color="#00854A"/>
-    <SolidColorBrush x:Key="GoGreenDarkBrush" Color="#006B3B"/>
-    <SolidColorBrush x:Key="GoGreenSoftBrush" Color="#E3F5EC"/>
-
-    <SolidColorBrush x:Key="AlertRedBrush" Color="#C8102E"/>
-    <SolidColorBrush x:Key="AlertRedSoftBrush" Color="#FDE8EB"/>
-
-    <SolidColorBrush x:Key="PageBrush" Color="#F2F5F9"/>
+    <SolidColorBrush x:Key="PageBrush" Color="#F5F6F8"/>
     <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="DividerBrush" Color="#E1E7EF"/>
-    <SolidColorBrush x:Key="InkBrush" Color="#0A2540"/>
-    <SolidColorBrush x:Key="InkSoftBrush" Color="#4A5B6E"/>
-    <SolidColorBrush x:Key="InkFaintBrush" Color="#7A8899"/>
+    <SolidColorBrush x:Key="SubtleBrush" Color="#F1F3F5"/>
+    <SolidColorBrush x:Key="SubtleStrongBrush" Color="#E5E8EC"/>
+    <SolidColorBrush x:Key="DividerBrush" Color="#E7E9ED"/>
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="#D3D7DD"/>
 
-    <!-- Legacy keys kept so any older XAML still resolves. -->
-    <SolidColorBrush x:Key="BackgroundGrayBrush" Color="#F2F5F9"/>
+    <SolidColorBrush x:Key="InkBrush" Color="#14171A"/>
+    <SolidColorBrush x:Key="InkSoftBrush" Color="#565E68"/>
+    <SolidColorBrush x:Key="InkFaintBrush" Color="#8C949E"/>
+
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#17191C"/>
+    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#2B2F34"/>
+
+    <SolidColorBrush x:Key="GoGreenBrush" Color="#138A4B"/>
+    <SolidColorBrush x:Key="GoGreenDarkBrush" Color="#0E6E3B"/>
+    <SolidColorBrush x:Key="GoGreenSoftBrush" Color="#E6F5EC"/>
+
+    <!-- Offers and member prices: calm green tags. -->
+    <SolidColorBrush x:Key="OfferBrush" Color="#DDF2E5"/>
+    <SolidColorBrush x:Key="OfferSoftBrush" Color="#F1FAF4"/>
+    <SolidColorBrush x:Key="OfferInkBrush" Color="#11663A"/>
+
+    <SolidColorBrush x:Key="LoyaltyBrush" Color="#F4B400"/>
+    <SolidColorBrush x:Key="LoyaltySoftBrush" Color="#FFF6DD"/>
+    <SolidColorBrush x:Key="LoyaltyInkBrush" Color="#6B4E00"/>
+
+    <SolidColorBrush x:Key="AlertRedBrush" Color="#D92D20"/>
+    <SolidColorBrush x:Key="AlertRedSoftBrush" Color="#FEF1F0"/>
+
+    <SolidColorBrush x:Key="ScrimBrush" Color="#14171A" Opacity="0.45"/>
 
     <!-- Typography -->
     <FontFamily x:Key="UiFont">Segoe UI Variable Display, Segoe UI</FontFamily>
@@ -80,11 +82,15 @@
     </Style>
 
     <!-- Surfaces -->
+    <DropShadowEffect x:Key="SoftShadow" BlurRadius="28" ShadowDepth="4" Direction="270" Opacity="0.06" Color="#0B0D10"/>
+    <DropShadowEffect x:Key="LiftShadow" BlurRadius="40" ShadowDepth="10" Direction="270" Opacity="0.12" Color="#0B0D10"/>
+
     <Style x:Key="Card" TargetType="Border">
         <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
-        <Setter Property="CornerRadius" Value="20"/>
+        <Setter Property="CornerRadius" Value="24"/>
         <Setter Property="BorderBrush" Value="{StaticResource DividerBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Effect" Value="{StaticResource SoftShadow}"/>
     </Style>
     <Style x:Key="HeaderBar" TargetType="Border">
         <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
@@ -93,38 +99,81 @@
         <Setter Property="Padding" Value="40,0"/>
         <Setter Property="Height" Value="100"/>
     </Style>
-    <Style x:Key="MemberTag" TargetType="Border">
-        <Setter Property="Background" Value="{StaticResource MemberYellowBrush}"/>
-        <Setter Property="CornerRadius" Value="6"/>
+    <Style x:Key="OfferTag" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource OfferBrush}"/>
+        <Setter Property="CornerRadius" Value="8"/>
         <Setter Property="Padding" Value="10,3"/>
         <Setter Property="HorizontalAlignment" Value="Left"/>
     </Style>
 
-    <!-- Buttons: one template, several looks. -->
+    <!--
+        Buttons: one template, several looks.
+        Hover darkens slightly and press shrinks a touch, both animated.
+        Tag sets the corner radius (default 16).
+    -->
     <ControlTemplate x:Key="KioskButtonTemplate" TargetType="Button">
         <Border x:Name="Chrome"
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
                 CornerRadius="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue=16, FallbackValue=16}"
-                Padding="{TemplateBinding Padding}"
                 RenderTransformOrigin="0.5,0.5"
                 SnapsToDevicePixels="True">
-            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                              RecognizesAccessKey="True"/>
+            <Border.RenderTransform>
+                <ScaleTransform ScaleX="1" ScaleY="1"/>
+            </Border.RenderTransform>
+            <Grid>
+                <Border x:Name="Shade" Background="#14171A" Opacity="0"
+                        CornerRadius="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue=16, FallbackValue=16}"/>
+                <ContentPresenter Margin="{TemplateBinding Padding}"
+                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                  RecognizesAccessKey="True"/>
+            </Grid>
         </Border>
         <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="Shade" Storyboard.TargetProperty="Opacity" To="0.05" Duration="0:0:0.15"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="Shade" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+            </Trigger>
             <Trigger Property="IsPressed" Value="True">
-                <Setter TargetName="Chrome" Property="RenderTransform">
-                    <Setter.Value>
-                        <ScaleTransform ScaleX="0.97" ScaleY="0.97"/>
-                    </Setter.Value>
-                </Setter>
-                <Setter TargetName="Chrome" Property="Opacity" Value="0.9"/>
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="Chrome" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0.965" Duration="0:0:0.08"/>
+                            <DoubleAnimation Storyboard.TargetName="Chrome" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0.965" Duration="0:0:0.08"/>
+                            <DoubleAnimation Storyboard.TargetName="Shade" Storyboard.TargetProperty="Opacity" To="0.1" Duration="0:0:0.08"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="Chrome" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.35">
+                                <DoubleAnimation.EasingFunction><BackEase EasingMode="EaseOut" Amplitude="0.6"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetName="Chrome" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.35">
+                                <DoubleAnimation.EasingFunction><BackEase EasingMode="EaseOut" Amplitude="0.6"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetName="Shade" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
-                <Setter TargetName="Chrome" Property="Opacity" Value="0.4"/>
+                <Setter TargetName="Chrome" Property="Opacity" Value="0.38"/>
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -144,7 +193,7 @@
     </Style>
 
     <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource KioskButtonBase}">
-        <Setter Property="Background" Value="{StaticResource BrandBlueBrush}"/>
+        <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
         <Setter Property="Foreground" Value="White"/>
     </Style>
     <Style x:Key="PayButton" TargetType="Button" BasedOn="{StaticResource KioskButtonBase}">
@@ -155,32 +204,34 @@
     </Style>
     <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource KioskButtonBase}">
         <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
-        <Setter Property="Foreground" Value="{StaticResource BrandBlueBrush}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource BrandBlueBrush}"/>
-        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderStrongBrush}"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
     </Style>
     <Style x:Key="GhostButton" TargetType="Button" BasedOn="{StaticResource KioskButtonBase}">
-        <Setter Property="Background" Value="{StaticResource BrandTintBrush}"/>
-        <Setter Property="Foreground" Value="{StaticResource BrandBlueBrush}"/>
+        <Setter Property="Background" Value="{StaticResource SubtleBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
         <Setter Property="MinHeight" Value="60"/>
         <Setter Property="FontSize" Value="20"/>
         <Setter Property="Padding" Value="24,0"/>
+        <Setter Property="Tag" Value="30"/>
+    </Style>
+    <Style x:Key="ListButton" TargetType="Button" BasedOn="{StaticResource KioskButtonBase}">
+        <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource DividerBrush}"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Padding" Value="28,0"/>
+        <Setter Property="MinHeight" Value="76"/>
+        <Setter Property="FontSize" Value="22"/>
+        <Setter Property="FontWeight" Value="Medium"/>
     </Style>
     <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource KioskButtonBase}">
         <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
         <Setter Property="Foreground" Value="{StaticResource AlertRedBrush}"/>
         <Setter Property="BorderBrush" Value="{StaticResource AlertRedBrush}"/>
         <Setter Property="BorderThickness" Value="2"/>
-    </Style>
-    <Style x:Key="DemoButton" TargetType="Button" BasedOn="{StaticResource KioskButtonBase}">
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{StaticResource InkSoftBrush}"/>
-        <Setter Property="BorderBrush" Value="#C5CFDB"/>
-        <Setter Property="BorderThickness" Value="1.5"/>
-        <Setter Property="MinHeight" Value="48"/>
-        <Setter Property="FontSize" Value="17"/>
-        <Setter Property="Padding" Value="18,0"/>
-        <Setter Property="Tag" Value="24"/>
     </Style>
     <Style x:Key="TileButton" TargetType="Button" BasedOn="{StaticResource KioskButtonBase}">
         <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
@@ -190,7 +241,16 @@
         <Setter Property="Padding" Value="20"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="VerticalContentAlignment" Value="Stretch"/>
-        <Setter Property="Tag" Value="18"/>
+        <Setter Property="Tag" Value="20"/>
+    </Style>
+    <Style x:Key="RoundIconButton" TargetType="Button" BasedOn="{StaticResource KioskButtonBase}">
+        <Setter Property="Background" Value="{StaticResource SubtleBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
+        <Setter Property="Width" Value="48"/>
+        <Setter Property="Height" Value="48"/>
+        <Setter Property="MinHeight" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Tag" Value="24"/>
     </Style>
     <Style x:Key="KeypadButton" TargetType="Button" BasedOn="{StaticResource KioskButtonBase}">
         <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
@@ -203,13 +263,23 @@
         <Setter Property="Padding" Value="0"/>
     </Style>
 
-    <!-- Indeterminate progress bar for "waiting on the card reader". -->
     <Style x:Key="KioskProgress" TargetType="ProgressBar">
-        <Setter Property="Height" Value="10"/>
-        <Setter Property="Foreground" Value="{StaticResource BrandBlueBrush}"/>
-        <Setter Property="Background" Value="{StaticResource BrandTintStrongBrush}"/>
+        <Setter Property="Height" Value="8"/>
+        <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+        <Setter Property="Background" Value="{StaticResource SubtleStrongBrush}"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="IsIndeterminate" Value="True"/>
     </Style>
+
+    <!--
+        Entrance animation: fade in and rise. Put on anything that should
+        animate when it first appears (cards, list rows, panels).
+    -->
+    <Storyboard x:Key="EnterUp">
+        <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.35"/>
+        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="18" To="0" Duration="0:0:0.45">
+            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+        </DoubleAnimation>
+    </Storyboard>
 
 </ResourceDictionary>

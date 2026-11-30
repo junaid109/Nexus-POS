@@ -10,13 +10,7 @@
             <RowDefinition Height="120"/>
         </Grid.RowDefinitions>
 
-        <Border Style="{StaticResource HeaderBar}">
-            <StackPanel Orientation="Horizontal">
-                <controls:BrandMark/>
-                <Border Width="2" Height="44" Background="{StaticResource DividerBrush}" Margin="28,0"/>
-                <TextBlock Text="Payment" Style="{StaticResource TitleText}" FontSize="30" VerticalAlignment="Center"/>
-            </StackPanel>
-        </Border>
+        <controls:KioskHeader Title="Payment" ShowHelp="False"/>
 
         <Grid Grid.Row="1" Margin="40,32">
             <Grid.ColumnDefinitions>
@@ -34,11 +28,11 @@
                     </StackPanel>
 
                     <StackPanel DockPanel.Dock="Bottom">
-                        <Border Background="{StaticResource MemberYellowBrush}" CornerRadius="14" Padding="22,16"
+                        <Border Background="{StaticResource OfferBrush}" CornerRadius="14" Padding="22,16"
                                 Visibility="{Binding MemberText, Converter={StaticResource NullToCollapsed}}">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE734;" Style="{StaticResource IconText}" FontSize="22" Foreground="{StaticResource MemberInkBrush}" Margin="0,0,12,0"/>
-                                <TextBlock Text="{Binding MemberText}" FontFamily="{StaticResource UiFont}" FontSize="20" FontWeight="Bold" Foreground="{StaticResource MemberInkBrush}"/>
+                                <TextBlock Text="&#xE734;" Style="{StaticResource IconText}" FontSize="22" Foreground="{StaticResource OfferInkBrush}" Margin="0,0,12,0"/>
+                                <TextBlock Text="{Binding MemberText}" FontFamily="{StaticResource UiFont}" FontSize="20" FontWeight="Bold" Foreground="{StaticResource OfferInkBrush}"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -51,9 +45,9 @@
                             </DockPanel>
                         </Border>
                         <DockPanel Margin="0,14,0,0" Visibility="{Binding HasSavings, Converter={StaticResource BoolToVisibility}}">
-                            <TextBlock DockPanel.Dock="Right" Text="{Binding SavingsText}" Style="{StaticResource HeadingText}" FontWeight="Bold" Foreground="{StaticResource MemberInkBrush}"/>
-                            <Border Style="{StaticResource MemberTag}">
-                                <TextBlock Text="Savings" FontFamily="{StaticResource UiFont}" FontSize="18" FontWeight="Bold" Foreground="{StaticResource MemberInkBrush}"/>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding SavingsText}" Style="{StaticResource HeadingText}" FontWeight="Bold" Foreground="{StaticResource OfferInkBrush}"/>
+                            <Border Style="{StaticResource OfferTag}">
+                                <TextBlock Text="Savings" FontFamily="{StaticResource UiFont}" FontSize="18" FontWeight="Bold" Foreground="{StaticResource OfferInkBrush}"/>
                             </Border>
                         </DockPanel>
                     </StackPanel>
@@ -69,7 +63,7 @@
                     </Grid.RowDefinitions>
                     <TextBlock Text="How would you like to pay?" Style="{StaticResource TitleText}" FontSize="44" Margin="4,0,0,28"/>
                     <UniformGrid Grid.Row="1" Columns="2">
-                        <Button Style="{StaticResource KioskButtonBase}" Background="{StaticResource BrandBlueBrush}" Foreground="White"
+                        <Button Style="{StaticResource KioskButtonBase}" Background="{StaticResource PrimaryBrush}" Foreground="White"
                                 Command="{Binding PayByCardCommand}" Margin="0,0,14,0" Tag="24"
                                 HorizontalContentAlignment="Left" VerticalContentAlignment="Stretch" Padding="48">
                             <Grid>
@@ -112,9 +106,25 @@
                 <Border Style="{StaticResource Card}" Visibility="{Binding IsCardInProgress, Converter={StaticResource BoolToVisibility}}">
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="760">
                         <Grid Width="220" Height="220" HorizontalAlignment="Center">
-                            <Ellipse Fill="{StaticResource BrandTintBrush}"/>
-                            <Ellipse Margin="30" Fill="{StaticResource BrandTintStrongBrush}"/>
-                            <TextBlock Text="&#xE8C7;" Style="{StaticResource IconText}" FontSize="80" Foreground="{StaticResource BrandBlueBrush}"/>
+                            <Ellipse Fill="{StaticResource SubtleBrush}" RenderTransformOrigin="0.5,0.5">
+                                <Ellipse.RenderTransform><ScaleTransform/></Ellipse.RenderTransform>
+                                <Ellipse.Triggers>
+                                    <EventTrigger RoutedEvent="Loaded">
+                                        <BeginStoryboard>
+                                            <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From="0.88" To="1.08" Duration="0:0:0.9">
+                                                    <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+                                                </DoubleAnimation>
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.88" To="1.08" Duration="0:0:0.9">
+                                                    <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+                                                </DoubleAnimation>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                </Ellipse.Triggers>
+                            </Ellipse>
+                            <Ellipse Margin="30" Fill="{StaticResource SubtleStrongBrush}"/>
+                            <TextBlock Text="&#xE8C7;" Style="{StaticResource IconText}" FontSize="80" Foreground="{StaticResource PrimaryBrush}"/>
                         </Grid>
                         <TextBlock Text="Follow the instructions on the card reader" Style="{StaticResource TitleText}" FontSize="44"
                                    TextAlignment="Center" TextWrapping="Wrap" Margin="0,40,0,0"/>
@@ -152,10 +162,10 @@
                                     <TextBlock Text="{Binding CashInsertedText}" FontFamily="{StaticResource UiFont}" FontSize="56" FontWeight="Black" Foreground="{StaticResource InkBrush}"/>
                                 </StackPanel>
                             </Border>
-                            <Border Background="{StaticResource BrandTintBrush}" CornerRadius="16" Padding="28,20" Margin="12,0,0,0">
+                            <Border Background="{StaticResource SubtleBrush}" CornerRadius="16" Padding="28,20" Margin="12,0,0,0">
                                 <StackPanel>
                                     <TextBlock Text="Still to pay" Style="{StaticResource BodyText}"/>
-                                    <TextBlock Text="{Binding CashRemainingText}" FontFamily="{StaticResource UiFont}" FontSize="56" FontWeight="Black" Foreground="{StaticResource BrandBlueBrush}"/>
+                                    <TextBlock Text="{Binding CashRemainingText}" FontFamily="{StaticResource UiFont}" FontSize="56" FontWeight="Black" Foreground="{StaticResource PrimaryBrush}"/>
                                 </StackPanel>
                             </Border>
                         </UniformGrid>

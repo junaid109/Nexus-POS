@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:NexusPOS.Shell.Views"
         xmlns:vm="clr-namespace:NexusPOS.Shell.ViewModels"
-        Title="Nexus Market · Self-checkout"
+        Title="Tillwise · Self Checkout"
         Height="810" Width="1440"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource PageBrush}"
@@ -12,11 +12,8 @@
         TextOptions.TextFormattingMode="Ideal">
 
     <Window.Resources>
-        <DataTemplate DataType="{x:Type vm:WelcomeViewModel}">
-            <views:WelcomeView/>
-        </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:ScanViewModel}">
-            <views:ScanView/>
+        <DataTemplate DataType="{x:Type vm:HomeViewModel}">
+            <views:HomeView/>
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:LoyaltyViewModel}">
             <views:LoyaltyView/>
@@ -40,6 +37,10 @@
         so they look the same on a 15" till, a 27" monitor or a laptop.
     -->
     <Viewbox Stretch="Uniform">
-        <ContentControl x:Name="Screen" Width="1920" Height="1080" Content="{Binding CurrentViewModel}" Focusable="False"/>
+        <ContentControl x:Name="Screen" Width="1920" Height="1080" Content="{Binding CurrentViewModel}" Focusable="False">
+            <ContentControl.RenderTransform>
+                <TranslateTransform/>
+            </ContentControl.RenderTransform>
+        </ContentControl>
     </Viewbox>
 </Window>

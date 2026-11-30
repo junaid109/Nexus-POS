@@ -7,6 +7,7 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Themes/Theme.xaml"/>
+                <ResourceDictionary Source="Themes/Illustrations.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <conv:BoolToVisibilityConverter x:Key="BoolToVisibility"/>
@@ -14,6 +15,7 @@
             <conv:NullToVisibilityConverter x:Key="NullToCollapsed"/>
             <conv:NullToVisibilityConverter x:Key="NullToVisible" Invert="True"/>
             <conv:InverseBoolConverter x:Key="InverseBool"/>
+            <conv:ResourceKeyConverter x:Key="ResourceKey"/>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

@@ -24,7 +24,7 @@ internal sealed class PricingServiceTests
 
         var product = pricing.PriceSku("50001231001");
 
-        TestAssert.Equal("Nexus Semi Skimmed Milk 2L", product.Name);
+        TestAssert.Equal("Semi Skimmed Milk 2L", product.Name);
         TestAssert.Equal(1.55m, product.UnitPrice);
     }
 

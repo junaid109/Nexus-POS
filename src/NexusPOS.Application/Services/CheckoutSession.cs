@@ -60,6 +60,16 @@ public sealed class CheckoutSession
         }
     }
 
+    /// <summary>Takes one of an item off the basket (the "−" button).</summary>
+    public void Decrease(string sku)
+    {
+        if (Basket.DecreaseItem(sku))
+        {
+            LastScannedName = null;
+            Recalculate();
+        }
+    }
+
     public void AttachMember(LoyaltyMember member)
     {
         Member = member;

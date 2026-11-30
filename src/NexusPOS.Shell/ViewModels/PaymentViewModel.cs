@@ -122,7 +122,7 @@ public sealed partial class PaymentViewModel : ObservableObject
     private void ChooseAgain() => Stage = PaymentStage.Choose;
 
     [RelayCommand]
-    private void BackToBasket() => _navigationService.NavigateTo<ScanViewModel>();
+    private void BackToBasket() => _navigationService.NavigateTo<HomeViewModel>();
 
     private void UpdateCash()
     {

@@ -9,6 +9,24 @@ using NexusPOS.Shell.Interfaces;
 
 namespace NexusPOS.Shell.ViewModels;
 
+/// <summary>A line on the on-screen receipt.</summary>
+public sealed record ReceiptLineViewModel(PricedLine Line)
+{
+    private static readonly CultureInfo Uk = CultureInfo.GetCultureInfo("en-GB");
+
+    public string Name => Line.Item.Name;
+
+    public string QuantityText => Line.Item.Quantity > 1
+        ? string.Format(Uk, "{0} × {1:C}", Line.Item.Quantity, Line.Item.UnitPrice)
+        : string.Empty;
+
+    public string TotalText => Line.Total.ToString("C", Uk);
+
+    public bool HasPromotion => Line.PromotionLabel is not null && Line.Savings > 0;
+
+    public string? PromotionLabel => Line.PromotionLabel;
+}
+
 /// <summary>Thank-you screen with the receipt. Returns to the welcome screen on its own after a short wait.</summary>
 public sealed partial class CompleteViewModel : ObservableObject
 {
@@ -31,7 +49,7 @@ public sealed partial class CompleteViewModel : ObservableObject
             ?? throw new InvalidOperationException("The complete screen needs a finished sale.");
 
         Greeting = receipt.MemberFirstName is { } name ? $"Thank you, {name}" : "Thank you";
-        Lines = receipt.Lines.Select(line => new BasketLineViewModel(line)).ToList();
+        Lines = receipt.Lines.Select(line => new ReceiptLineViewModel(line)).ToList();
         TotalText = receipt.Total.ToString("C", Uk);
         HasSavings = receipt.Savings > 0;
         SavingsText = "-" + receipt.Savings.ToString("C", Uk);
@@ -51,7 +69,7 @@ public sealed partial class CompleteViewModel : ObservableObject
 
     public string Greeting { get; }
 
-    public IReadOnlyList<BasketLineViewModel> Lines { get; }
+    public IReadOnlyList<ReceiptLineViewModel> Lines { get; }
 
     public string TotalText { get; }
 
@@ -78,7 +96,7 @@ public sealed partial class CompleteViewModel : ObservableObject
         _timer.Stop();
         _scaleSimulator.UnexpectedWeightGrams = 0m;
         _session.Reset();
-        _navigationService.NavigateTo<WelcomeViewModel>();
+        _navigationService.NavigateTo<HomeViewModel>();
     }
 
     private void OnTick(object? sender, EventArgs e)

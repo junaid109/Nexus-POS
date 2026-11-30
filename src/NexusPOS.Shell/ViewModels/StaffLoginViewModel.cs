@@ -70,13 +70,6 @@ public sealed partial class StaffLoginViewModel : ObservableObject
     [RelayCommand]
     private void Cancel()
     {
-        if (_session.Basket.ItemCount > 0 || _session.NeedsAssistance)
-        {
-            _navigationService.NavigateTo<ScanViewModel>();
-        }
-        else
-        {
-            _navigationService.NavigateTo<WelcomeViewModel>();
-        }
+        _navigationService.NavigateTo<HomeViewModel>();
     }
 }

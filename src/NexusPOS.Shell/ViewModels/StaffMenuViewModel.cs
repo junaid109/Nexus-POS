@@ -41,7 +41,7 @@ public sealed partial class StaffMenuViewModel : ObservableObject
     private void ApproveBaggingArea()
     {
         _session.ApproveBaggingArea();
-        _navigationService.NavigateTo<ScanViewModel>();
+        _navigationService.NavigateTo<HomeViewModel>();
     }
 
     [RelayCommand]
@@ -57,20 +57,13 @@ public sealed partial class StaffMenuViewModel : ObservableObject
     {
         _scaleSimulator.UnexpectedWeightGrams = 0m;
         _session.Reset();
-        _navigationService.NavigateTo<WelcomeViewModel>();
+        _navigationService.NavigateTo<HomeViewModel>();
     }
 
     [RelayCommand]
     private void ReturnToCustomer()
     {
-        if (_session.Basket.ItemCount > 0 || _session.NeedsAssistance)
-        {
-            _navigationService.NavigateTo<ScanViewModel>();
-        }
-        else
-        {
-            _navigationService.NavigateTo<WelcomeViewModel>();
-        }
+        _navigationService.NavigateTo<HomeViewModel>();
     }
 
     private void Refresh()

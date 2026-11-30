@@ -1,0 +1,53 @@
+name: Release
+
+# Push a version tag (e.g. git tag v1.0.0 && git push origin v1.0.0) to publish a
+# downloadable Tillwise.exe on the repository's Releases page. Free for public repos.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Test
+        run: dotnet run --project tests/NexusPOS.Tests -c Release
+
+      # One self-contained file: runs on any 64-bit Windows 10/11 PC without installing .NET.
+      - name: Publish
+        run: >
+          dotnet publish src/NexusPOS.Shell -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish
+
+      - name: Package
+        shell: pwsh
+        run: |
+          Rename-Item publish/NexusPOS.Shell.exe Tillwise.exe
+          Compress-Archive -Path publish/Tillwise.exe -DestinationPath Tillwise-win-x64.zip
+
+      - name: Create release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "${{ github.ref_name }}" Tillwise-win-x64.zip
+          --title "Tillwise ${{ github.ref_name }}"
+          --notes "Download Tillwise-win-x64.zip, unzip and run Tillwise.exe (Windows 10/11, no install needed). Windows SmartScreen may warn because the app isn't code-signed: choose More info, then Run anyway. Demo member cards: 1234 or 9999. Colleague PIN: 1234."
+
+      - name: Upload build (manual runs)
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tillwise-win-x64
+          path: Tillwise-win-x64.zip
